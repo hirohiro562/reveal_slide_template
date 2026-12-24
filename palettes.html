@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>配色パターン案</title>
+<link rel="stylesheet" href="fonts/notojp.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP','Hiragino Sans','Meiryo',sans-serif;background:#e9e9ec;color:#222;padding:40px}
+h1{font-size:28px;margin-bottom:8px}
+p.lead{font-size:14px;margin-bottom:32px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(620px,1fr));gap:36px}
+.card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h2{font-size:18px;margin-bottom:4px}
+.card .idea{font-size:13px;opacity:.7;margin-bottom:14px}
+.pair{display:flex;gap:12px}
+/* 縮小スライド(1280x720 の 1/4.4) */
+.sl{position:relative;width:290px;height:163px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.sl.cv{background:var(--d);color:var(--b)}
+.sl.cv .s{position:absolute;left:23px;top:20px;font-size:6px;letter-spacing:.1em}
+.sl.cv .m{position:absolute;left:23px;top:46px;font-size:15px;font-weight:700;line-height:1.3}
+.sl.cv .m span{display:block;font-size:8px;font-weight:400;margin-top:5px;letter-spacing:.1em}
+.sl.cv .i{position:absolute;left:23px;right:23px;bottom:20px;border-top:1px solid color-mix(in srgb,var(--b) 35%,transparent);padding-top:6px;font-size:6px}
+.sl.cv .i::before{content:"";position:absolute;left:0;top:-2px;width:11px;height:3px;background:var(--a)}
+.sl.ct{background:var(--b);color:var(--d)}
+.sl.ct .t{position:absolute;left:18px;top:12px;font-size:11px;font-weight:700}
+.sl.ct .t::before{content:"";position:absolute;left:0;top:19px;width:254px;height:1px;background:currentColor;opacity:.4}
+.sl.ct .t::after{content:"";position:absolute;left:0;top:18.5px;width:11px;height:2px;background:var(--a)}
+.sl.ct .pg{position:absolute;right:18px;top:15px;font-size:6px;letter-spacing:.1em}
+.sl.ct .c{position:absolute;left:18px;top:46px;width:254px;font-size:8px;line-height:1.7}
+.sl.ct .hl{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--a) 60%,transparent) 70%)}
+.sl.ct .box{margin-top:6px;display:flex;gap:6px}
+.sl.ct .box div{flex:1;height:34px;border-top:1px solid var(--d);background:color-mix(in srgb,var(--d) 4%,transparent);position:relative;padding:4px;font-size:6px}
+.sl.ct .box div.ac{background:color-mix(in srgb,var(--a) 16%,transparent)}
+.sl.ct .box div::before{content:"";position:absolute;left:0;top:-1px;width:11px;height:1px;background:var(--a)}
+.sw{display:flex;gap:8px;margin-top:14px;font-size:12px}
+.sw div{flex:1;display:flex;align-items:center;gap:8px}
+.sw i{flex:0 0 28px;height:28px;border-radius:5px;border:1px solid rgba(0,0,0,.15)}
+.sw b{display:block;font-weight:600}
+pre{margin-top:12px;background:#f4f4f6;border-radius:6px;padding:8px 12px;font:12px/1.5 Consolas,monospace;white-space:pre}
+</style>
+</head>
+<body>
+<h1>配色パターン案(20案。11〜20 は彩度を抑えた上品な案)</h1>
+<p class="lead">左:表紙(濃色の背景)/ 右:本文スライド(タイトル下の短い線・黄色マーカー・比較の枠)。各案の CSS は css/theme.css の配色の欄にそのまま入れられる形です。</p>
+<div class="grid" id="grid"></div>
+<script>
+const P=[
+ ["1. 紺青 × 山吹 × 生成","今の配色を和の色に寄せた案。背景を生成りにして紙のような柔らかさを出す","紺青","#192f60","山吹","#f8b500","生成","#fbfaf5"],
+ ["2. 墨 × 朱 × 白練","黒と朱の組み合わせ。引き締まっていて、どの分野の発表にも合う","墨","#2b2b2b","朱","#eb6101","白練","#f3f3f2"],
+ ["3. 深緑 × 芥子 × 練色","深い緑と芥子色。落ち着いた自然な印象","深緑","#00483a","芥子","#d0af4c","練色","#f5f1e6"],
+ ["4. 鉄色 × 柑子 × 乳白","青緑の鉄色にオレンジ寄りの柑子色。今の案に近いが少し温かい","鉄色","#005243","柑子","#f6ad49","乳白","#f6f6f3"],
+ ["5. 海老茶 × 若竹 × 象牙","赤茶と若い緑の補色に近い組み合わせ。クラシックな印象","海老茶","#6c2735","若竹","#68be8d","象牙","#f8f4e6"],
+ ["6. 鉄紺 × 珊瑚 × 白","紺に珊瑚色のピンク。強すぎず柔らかい印象","鉄紺","#17184b","珊瑚","#f5b1aa","白","#ffffff"],
+ ["7. 紫紺 × 若草 × 白","紫と黄緑の補色の組み合わせ。印象に残りやすい","紫紺","#3c1e4a","若草","#c3d825","白","#ffffff"],
+ ["8. 消炭 × 浅葱 × 白","グレーと水色の現代的な組み合わせ。図やグラフが多い発表に向く","消炭","#363a40","浅葱","#00a3af","白","#ffffff"],
+ ["9. 焦茶 × 萌黄 × 生成","茶と黄緑。木と若葉のような温かい印象","焦茶","#5a3c30","萌黄","#aacf53","生成","#fbfaf5"],
+ ["10. 青褐 × 鴇色 × 白鼠寄りの白","灰みの紺に淡い桃色。上品で控えめ","青褐","#2f3848","鴇色","#f4b3c2","白","#fafafa"],
+ ["11. 藍鉄 × 金茶 × 生成","【上品】紺にシャンパンゴールド。格式があり、どの場面でも外さない","藍鉄","#2b3445","金茶","#c8a86b","生成","#faf8f3"],
+ ["12. 滅紫 × 香色 × 白磁","【上品】灰みの紫に淡い黄土。しっとりと大人びた印象","滅紫","#4a3548","香色","#d4b483","白磁","#f8f6f2"],
+ ["13. 暗緑 × 灰桜 × 胡粉","【上品】深い緑にくすんだ桜色。柔らかく品のある組み合わせ","暗緑","#2e463a","灰桜","#dca7a0","胡粉","#f8f6f1"],
+ ["14. 鈍色 × 水浅葱 × 白練","【上品】グレーにくすんだ青緑。静かで知的。図の多い発表に","鈍色","#34373c","水浅葱","#86b0ae","白練","#f4f4f2"],
+ ["15. 黒橡 × 砂色 × 灰白","【上品】温かみのあるモノトーン。色を抑えて内容を引き立てる","黒橡","#2f2a27","砂色","#c9b79a","灰白","#f6f4f0"],
+ ["16. 留紺 × 薄柿 × 白","【上品】深い紺に淡いアプリコット。清潔で柔らかい","留紺","#1c2f55","薄柿","#e9b98f","白","#fdfcfa"],
+ ["17. 臙脂 × 枯色 × 象牙","【上品】ワインレッドにくすんだ金。クラシックで重厚","臙脂","#6a2c35","枯色","#c6b07c","象牙","#f8f4ec"],
+ ["18. 藍鼠 × 薄藤 × 白","【上品】青灰にラベンダー。涼しげで洗練された印象","藍鼠","#3d4a5a","薄藤","#b7a7cc","白","#fbfbfc"],
+ ["19. 海松 × 洗朱 × 練色","【上品】オリーブにテラコッタ。落ち着いたアースカラー","海松","#474b33","洗朱","#d18b6c","練色","#f6f3ea"],
+ ["20. 漆黒 × 古金 × 白磁","【上品】黒に古い金。最も格調高く、締まった印象","漆黒","#1e1e20","古金","#b89a5a","白磁","#fafaf8"]
+];
+const g=document.getElementById('grid');
+P.forEach(([name,idea,dn,d,an,a,bn,b])=>{
+  const c=document.createElement('div'); c.className='card';
+  c.style.cssText=`--d:${d};--a:${a};--b:${b}`;
+  c.innerHTML=`<h2>${name}</h2><div class="idea">${idea}</div>
+  <div class="pair">
+    <div class="sl cv"><div class="s">研究室報告会 ・ 2026.00.00</div><div class="m">発表タイトルをここに入れる<span>Subtitle / English Title</span></div><div class="i">所属　氏名</div></div>
+    <div class="sl ct"><div class="t">比較用スライド</div><div class="pg"><b>06</b> / 09</div>
+      <div class="c">文中の<span class="hl">重要な語</span>に差し色のマーカー
+        <div class="box"><div>手法 A(従来)</div><div class="ac">手法 B(提案)</div></div></div></div>
+  </div>
+  <div class="sw">
+    <div><i style="background:${d}"></i><span><b>${dn}</b>${d} 文字・表紙</span></div>
+    <div><i style="background:${a}"></i><span><b>${an}</b>${a} 差し色</span></div>
+    <div><i style="background:${b}"></i><span><b>${bn}</b>${b} 背景</span></div>
+  </div>
+  <pre>--main:${d}; --accent:${a}; --bg:${b};</pre>`;
+  g.appendChild(c);
+});
+</script>
+</body>
+</html>

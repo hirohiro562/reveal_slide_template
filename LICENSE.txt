@@ -1,0 +1,12 @@
+このテンプレートの利用条件
+
+このテンプレート(HTML、CSS、JavaScript、Python、ノートブック、写真、3D モデル、説明文)は、
+CC0 1.0 Universal(パブリックドメイン提供)で公開します。
+改変、再配布、商用利用を含め、自由に使えます。連絡やクレジットの表記は要りません。
+無保証です。
+
+CC0 1.0 の全文: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+次の同梱物は対象外です。それぞれのライセンスに従ってください(全文は licenses/ にあります)。
+  vendor/  reveal.js、KaTeX、three.js : MIT License
+  fonts/   Noto Sans JP               : SIL Open Font License 1.1

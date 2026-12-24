@@ -1,0 +1,243 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スライドテンプレート</title>
+<!-- ライブラリ(vendor/)とフォント(fonts/)。オフラインで動く -->
+<link rel="stylesheet" href="fonts/notojp.css">
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="vendor/reveal.min.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<!-- このテンプレートの CSS。theme.css(配色・文字・寸法)を最初に読む -->
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/parts.css">
+<link rel="stylesheet" href="css/demos.css">   <!-- デモを使わないなら消す -->
+<style>
+/* この発表だけの調整はここに書く(css/ のファイルは共通のまま残す) */
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ===== 01 表紙 ===== -->
+<section class="slide dark cover">
+  <div class="sub">発表会のタイトル</div>
+  <div class="main">発表タイトルをここに入れる<br><span class="en">Subtitle / English Title</span></div>
+  <div class="info">
+    <div class="au">所属　氏名</div>
+    <div class="mail">name@example.ac.jp</div>
+  </div>
+</section>
+
+<!-- ===== 02 テンプレートの説明(部品: facts) ===== -->
+<section class="slide"><h1 class="t">テンプレートの説明</h1>
+  <div class="content facts">
+    <div class="row"><span class="k">形式</span><span class="v">reveal.js(1280×720)。ブラウザで開くだけで動く</span></div>
+    <div class="row"><span class="k">スライド追加</span><span class="v"><code>&lt;section class="slide"&gt;</code> を 1 つ足す</span></div>
+    <div class="row"><span class="k">ページ番号</span><span class="v">右上に自動で付く(表紙は除く)</span></div>
+    <div class="row"><span class="k">操作</span><span class="v">矢印キーで移動 / <code>S</code> 発表者ビュー / <code>D</code> ダークモード /<code>?print-pdf</code> で PDF</span></div>
+    <div class="row"><span class="k">変更箇所</span><span class="v"><code>css/theme.css</code> で配色・フォント・サイズを変更</span></div>
+  </div>
+</section>
+
+<!-- ===== 03 フォントと配色(部品: sw, wt, hl。値は theme.css から自動で表示) ===== -->
+<section class="slide"><h1 class="t">配色とフォント(Noto Sans)</h1>
+  <div class="content">
+    <div style="position:relative;height:210px">
+      <div class="sw" style="left:0;background:var(--main);color:var(--bg)"><b>濃色</b><span><span data-var="--main"></span>：文字・表紙</span></div>
+      <div class="sw" style="left:385px;background:var(--accent);color:var(--main)"><b>差し色</b><span><span data-var="--accent"></span>：強調</span></div>
+      <div class="sw" style="left:770px;border:1px solid var(--frame);color:var(--main)"><b>背景</b><span><span data-var="--bg"></span>：背景</span></div>
+    </div>
+    <div style="margin-top:10px">
+      <div class="wt"><span>ウェイト</span>100〜900まで変更可能（400, 700を使用）</span></div>
+      <div class="wt"><span>文字サイズ</span><span style="font-size:var(--fs-body)"><span data-var="--fs-body"></span> 本文</span><span style="font-size:var(--fs-note)"><span data-var="--fs-note"></span> 注釈</span></div>
+      <div class="wt"><span>強調</span><span style="font-size:var(--fs-body)"><span class="hl">重要な語</span>に差し色のマーカー</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 数式(部品: eqbox) ===== -->
+<section class="slide"><h1 class="t">数式の表示</h1>
+  <div class="content">
+    <p>文中の数式は <code>$…$</code> で書く:$E=mc^2$、$\omega_0=\sqrt{k/m}$</p>
+    <div class="eqbox" style="margin-top:22px">$$\frac{\partial u}{\partial t}=D\,\nabla^2 u+f(u),\qquad \int_{-\infty}^{\infty}e^{-x^2}dx=\sqrt{\pi}$$</div>
+    <p style="margin-top:22px">別行立ては <code>$$…$$</code>(KaTeX)。囲み枠は <code>class="eqbox"</code></p>
+  </div>
+</section>
+
+<!-- ===== 05 写真(photos/ の画像を全面に表示。位置は background-position で調整) ===== -->
+<section class="slide photo single"><h1 class="t">写真の挿入</h1>
+  <div class="bgimg" style="background-image:url('photos/sevilla_night.jpg');background-position:40% 60%"></div>
+  <span class="cap">Sevilla</span>
+</section>
+
+<!-- ===== 06 比較(部品: cmp。強調したい列に ac) ===== -->
+<section class="slide"><h1 class="t">比較用スライド</h1>
+  <div class="content">
+    <div class="cmp">
+      <div class="col"><h2>手法 A(従来)</h2><ul><li>特徴 1</li><li>特徴 2</li><li>特徴 3</li></ul></div>
+      <div class="col ac"><h2>手法 B(提案)</h2><ul><li>特徴 1</li><li>特徴 2</li><li>特徴 3</li></ul></div>
+    </div>
+    <div class="cmpfoot">左右の項目を揃えて書くと違いが伝わりやすい。強調したい側に <code>ac</code> を付ける</div>
+  </div>
+</section>
+
+<!-- ===== 07 シミュレーター(js/demo-oscillator.js、css/demos.css の .sim) ===== -->
+<section class="slide"><h1 class="t">シミュレーター</h1>
+  <div class="content sim">
+    <canvas id="cvT" width="1148" height="600" style="left:0;width:574px"></canvas>
+    <canvas id="cvP" width="1148" height="600" style="left:594px;width:574px"></canvas>
+    <div class="ctl">
+      <div class="ln"><label>$\beta$(非線形性)</label><input id="sb" type="range" min="-0.3" max="3" step="0.05" value="1"><output id="ob">1.00</output></div>
+      <div class="ln"><label>初期変位 $x_0$</label><input id="sx" type="range" min="0.2" max="1.5" step="0.05" value="1"><output id="ox">1.00</output></div>
+      <div class="ln"><button class="btn pri" id="bplay">⏸ 一時停止</button><button class="btn" id="breset">↻ リセット</button><button class="btn" id="bclr">軌跡を消去</button><span style="flex:1;text-align:right;font-size:var(--fs-body)">$\ddot{x}=-x-\beta x^3$</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 BCC 格子の 3D ビューア(js/view-bcc.js、css/demos.css の .vw、vendor/three/) ===== -->
+<section class="slide"><h1 class="t">BCCモデル</h1>
+  <div class="vw glass" data-viewer="bcc">
+    <canvas class="gl" data-role="gl"></canvas>
+    <canvas class="gz" data-role="gz" width="300" height="300"></canvas>
+    <div class="panel">
+      <div class="ln"><label>格子数 n</label><input data-role="n" type="range" min="1" max="4" step="1" value="2"><output data-role="n-out">2</output></div>
+      <div class="ln"><label>原子サイズ</label><input data-role="rad" type="range" min="0.05" max="0.43" step="0.01" value="0.17"><output data-role="rad-out">0.17</output></div>
+      <div class="ln"><label>熱振動</label><input data-role="amp" type="range" min="0" max="0.15" step="0.005" value="0"><output data-role="amp-out">0.000</output></div>
+      <div class="tg c3">
+        <button class="btn on" data-t="cell">単位格子</button><button class="btn on" data-t="bond">結合</button><button class="btn" data-t="plane">(110)面</button>
+      </div>
+      <div class="lg"><i style="background:var(--main)"></i>頂点<i style="background:var(--accent);margin-left:28px"></i>体心</div>
+    </div>
+    <div class="vbtn"><button class="btn" data-v="front">正面</button><button class="btn" data-v="side">横</button><button class="btn" data-v="top">上</button><button class="btn" data-v="iso">斜め</button></div>
+  </div>
+</section>
+
+<!-- ===== 08d STL ビューア(js/view-stl.js、js/stl-mug.js) ===== -->
+<section class="slide"><h1 class="t">STLベース（マグカップ）</h1>
+  <div class="vw glass" data-viewer="stl" data-src="mug">
+    <canvas class="gl" data-role="gl"></canvas>
+    <div class="panel">
+      <div class="tg">
+        <button class="btn" data-t="wire">ワイヤー</button><button class="btn" data-t="auto">自動回転</button>
+      </div>
+    </div>
+    <div class="vbtn"><button class="btn" data-v="front">正面</button><button class="btn" data-v="side">横</button><button class="btn" data-v="top">上</button><button class="btn" data-v="home">リセット</button></div>
+  </div>
+</section>
+
+<section class="slide"><h1 class="t">STLベース（鳥居）</h1>
+  <div class="vw glass" data-viewer="stl" data-src="torii">
+    <canvas class="gl" data-role="gl"></canvas>
+    <div class="panel">
+      <div class="tg">
+        <button class="btn" data-t="wire">ワイヤー</button><button class="btn" data-t="auto">自動回転</button>
+      </div>
+    </div>
+    <div class="vbtn"><button class="btn" data-v="front">正面</button><button class="btn" data-v="side">横</button><button class="btn" data-v="top">上</button><button class="btn" data-v="home">リセット</button></div>
+  </div>
+</section>
+
+<!-- ===== 08c 片持ち梁の有限要素解析(js/view-fem.js。css は .vw と .fem) ===== -->
+<section class="slide"><h1 class="t">片持ち梁の有限要素解析</h1>
+  <div class="vw glass" data-viewer="fem" data-src="beam" data-fallback>
+    <canvas class="gl" data-role="gl"></canvas>
+    <div class="panel fem">
+      <div class="cond" data-role="cond"></div>
+      <div class="res">
+        <div><span>メッシュ</span><b data-role="mesh-info"></b></div>
+        <div><span>先端たわみ</span><b data-role="tip"></b></div>
+        <div><span>σ<sub>x</sub>(中央・上面)</span><b data-role="sigma"></b></div>
+      </div>
+      <div class="cbar"><div class="bar"></div><div class="lab"><span>0</span><span>ミーゼス応力 [MPa] ・ 変形 <span data-role="scale"></span></span><span data-role="vmmax"></span></div></div>
+      <div class="tg">
+        <button class="btn on" data-t="anim">変形を動かす</button><button class="btn on" data-t="mesh">メッシュ</button>
+      </div>
+    </div>
+    <div class="vbtn"><button class="btn" data-v="front">正面</button><button class="btn" data-v="side">横</button><button class="btn" data-v="top">上</button><button class="btn" data-v="iso">斜め</button></div>
+  </div>
+</section>
+
+<!-- ===== 08e 自然対流のシミュレーション(js/demo-flow.js、js/flow-solver.js。css は .vw と .flow) ===== -->
+<section class="slide"><h1 class="t">自然対流</h1>
+  <div class="vw glass" data-demo="flow">
+    <canvas class="fl" data-role="flow" width="2336" height="1068"></canvas>
+    <div class="panel fem flow">
+      <div class="ln"><label>Ra</label><input data-role="ra" type="range" min="3" max="5" step="0.5" value="5"><output data-role="ra-out"></output></div>
+      <div class="res">
+        <div><span>Nu数</span><b data-role="nu"></b></div>
+        <div><span>流速</span><b data-role="speed"></b></div>
+      </div>
+      <div class="cbar"><div class="bar"></div><div class="lab"><span>0(低温)</span><span>温度 T</span><span>1(高温)</span></div></div>
+      <div class="tg">
+        <button class="btn on" data-t="particles">粒子</button><button class="btn on" data-t="lines">等温線</button>
+        <button class="btn" data-role="play">一時停止</button><button class="btn" data-role="reset">最初から</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08f カルマン渦のシミュレーション(js/demo-karman.js、js/karman-solver.js。css は .vw と .vk) ===== -->
+<section class="slide"><h1 class="t">カルマン渦</h1>
+  <div class="vw glass" data-demo="karman">
+    <canvas class="kv" data-role="flow" width="2240" height="746"></canvas>
+    <div class="panel vk">
+      <div class="ln"><label>Re</label><input data-role="re" type="range" min="20" max="200" step="10" value="100"><output data-role="re-out"></output></div>
+      <div class="num"><span>St数</span><b data-role="st"></b></div>
+      <div class="num"><span>抗力係数</span><b data-role="cd"></b></div>
+      <div class="bt"><button class="btn on" data-t="particles">粒子</button><button class="btn" data-role="play">一時停止</button><button class="btn" data-role="reset">最初から</button></div>
+      <div class="lg"><i style="background:var(--accent)"></i>反時計回りの渦<i style="background:color-mix(in srgb,var(--main) 55%,var(--bg));margin-left:20px"></i>時計回りの渦</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 09 まとめ(部品: facts) ===== -->
+<section class="slide"><h1 class="t">まとめ</h1>
+  <div class="content facts">
+    <div class="row"><span class="k">要点 1</span><span class="v">ここに結論を 1 行で書く</span></div>
+    <div class="row"><span class="k">要点 2</span><span class="v">ここに結論を 1 行で書く</span></div>
+    <div class="row"><span class="k">要点 3</span><span class="v">ここに結論を 1 行で書く</span></div>
+    <div class="row"><span class="k">今後</span><span class="v">今後の課題・予定</span></div>
+  </div>
+  <aside class="notes">発表者ノートの例。S キーの発表者ビューにだけ表示される。</aside>
+</section>
+
+<!-- ===== 新しいスライドのひな形(コピーして使う) =====
+<section class="slide"><h1 class="t">タイトル</h1>
+  <div class="content">
+    <p>本文</p>
+  </div>
+  <aside class="notes">話す内容</aside>
+</section>
+-->
+
+</div></div>
+<script src="vendor/reveal.min.js"></script>
+<script src="vendor/plugin/notes/notes.min.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="vendor/three/three.min.js"></script>   <!-- 3D デモを使わないなら消す -->
+<script src="js/core.js"></script>
+<script src="js/viewer3d.js"></script>             <!-- 3D ビューアの共通部(view-*.js より先に読む) -->
+<script src="js/demo-oscillator.js"></script>        <!-- 07 を消したら消す(残しても動作に影響はない) -->
+<!--  -->
+<script src="js/view-bcc.js"></script>               <!-- 08 を消したら消す(残しても動作に影響はない) -->
+<!--  -->
+<script src="js/fem-solver.js"></script>             <!-- 08c の解析(fem-data.js が無いときに使う) -->
+<script src="js/fem-data.js"></script>               <!-- 08c の解析結果(FEM/beam.py が生成) -->
+<script src="js/view-fem.js"></script>               <!-- 08c を消したら消す -->
+<!--  -->
+<script src="js/stl-mug.js"></script>                <!-- 08d のデータ(tools/stl2js.py が生成) -->
+<script src="js/stl-torii.js"></script>                <!-- 08d のデータ(tools/stl2js.py が生成) -->
+<script src="js/view-stl.js"></script>               <!-- 08d を消したら消す -->
+
+<!--  -->
+<script src="js/flow-solver.js"></script>            <!-- 08e の計算 -->
+<script src="js/demo-flow.js"></script>              <!-- 08e を消したら消す -->
+<!--  -->
+<script src="js/karman-solver.js"></script>          <!-- 08f の計算 -->
+<script src="js/demo-karman.js"></script>            <!-- 08f を消したら消す -->
+</body>
+</html>

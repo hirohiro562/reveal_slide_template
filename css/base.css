@@ -1,0 +1,78 @@
+﻿/* =====================================================================
+   base.css: どのテンプレートでも共通の土台
+   スライドの枠、タイトル、ページ番号、本文領域、表紙、写真スライド、PDF 書き出し。
+   色・サイズは theme.css の変数を使う。
+   ===================================================================== */
+
+/* ----- 全体 ----- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;color:var(--main);font-family:var(--font)}
+body{font-weight:var(--fw-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.reveal-viewport{background:var(--bg)}
+.reveal{font-family:var(--font);color:var(--main);font-size:16px}
+.reveal .slides{text-align:left}
+.reveal .katex{font-size:1em}
+.reveal .progress{height:2px;color:var(--accent)}
+html.hide-cursor,html.hide-cursor *{cursor:none !important}
+
+/* ----- スライドの枠 -----
+   切り替えアニメなし(transition:'none')なので、前後のスライドは消しておく(Esc の一覧では表示する)。
+   アニメを付けるときはこの行を消す。 */
+.reveal:not(.overview) .slides>section.slide.past,.reveal:not(.overview) .slides>section.slide.future{display:none !important}
+.reveal .slides>section.slide{height:var(--slide-h);padding:0;overflow:hidden;background:var(--bg);color:var(--main)}
+.reveal .slides>section.slide.dark{background:var(--main);color:var(--bg)}   /* 濃色の背景 */
+/* 注意: 飾りは section.slide::before のように section で限定する。
+   reveal は背景用の .slide-background にも同じクラスをコピーするため。 */
+
+/* ----- タイトル(左上・太字)+ 罫線 + 差し色の短い線 ----- */
+h1.t{position:absolute;left:var(--pad-x);top:var(--title-top);width:calc(var(--inner-w) - 80px);font-weight:var(--fw-title);font-size:var(--fs-title);line-height:80px;white-space:nowrap;color:inherit}
+h1.t::before{content:"";position:absolute;left:0;top:76px;width:var(--inner-w);height:1px;background:currentColor;opacity:.4}
+h1.t::after{content:"";position:absolute;left:0;top:75px;width:var(--rule-w);height:3px;background:var(--accent)}
+
+/* ----- ページ番号(右上。js/core.js が自動で付ける。表紙と .nopg は除く) ----- */
+.pg{position:absolute;right:var(--pad-x);top:calc(var(--title-top) + 14px);font-size:var(--fs-note);font-weight:var(--fw-body);line-height:70px;color:inherit;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.pg b{font-weight:var(--fw-strong)}
+
+/* ----- 本文領域 ----- */
+.content{position:absolute;left:var(--pad-x);top:var(--content-top);width:var(--inner-w);height:var(--content-h);font-size:var(--fs-body);font-weight:var(--fw-body);line-height:1.65;letter-spacing:.015em}
+.content b,.content strong{font-weight:var(--fw-strong)}
+.note{font-size:var(--fs-note)}
+
+/* ----- 表紙(ここだけ別のサイズ設定) ----- */
+.cover{
+  --cv-title:60px; --cv-subtitle:32px; --cv-date:22px; --cv-author:22px;
+  --cv-left:76px; --cv-date-top:80px; --cv-title-top:190px; --cv-sub-gap:20px; --cv-bottom:90px; --cv-info-gap:10px;
+}
+.cover .sub{position:absolute;left:var(--cv-left);top:var(--cv-date-top);font-size:var(--cv-date);line-height:2.1;letter-spacing:.1em;text-transform:uppercase}
+.cover .main{position:absolute;left:var(--cv-left);top:var(--cv-title-top);width:1128px;font-weight:700;font-size:var(--cv-title);line-height:1.3;letter-spacing:-.012em}
+.cover .main .en{display:block;margin-top:var(--cv-sub-gap);font-size:var(--cv-subtitle);font-weight:400;letter-spacing:.1em}
+.cover .info{position:absolute;left:var(--cv-left);bottom:var(--cv-bottom);width:1128px;padding-top:28px;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);display:flex;flex-direction:column;gap:var(--cv-info-gap)}
+.cover .au,.cover .mail{font-size:var(--cv-author);line-height:1.8;letter-spacing:.1em}
+
+/* ----- 写真スライド(section に photo。下部を暗くするなら single も)
+   画像は HTML 側で <div class="bgimg" style="background-image:url('photos/…')"> と書く。
+   CSS 変数で url() を渡すと css/ からの相対パスになり表示されないので注意 ----- */
+.reveal .slides>section.slide.photo{background:var(--main);color:var(--bg)}
+.photo .bgimg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+section.photo::after{content:"";position:absolute;left:0;top:0;width:100%;height:150px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0))}
+section.photo.single::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:220px;background:linear-gradient(transparent,color-mix(in srgb,var(--main) 75%,transparent));z-index:1}
+.photo h1.t{z-index:3;color:var(--bg);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.photo .pg{z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.cap{position:absolute;z-index:2;left:var(--pad-x);bottom:44px;padding-left:50px;font-size:var(--fs-note);letter-spacing:.1em;text-transform:uppercase;color:var(--bg);line-height:1}
+.cap::before{content:"";position:absolute;left:0;top:50%;width:34px;height:2px;margin-top:-1px;background:var(--accent)}
+
+/* ----- PDF 書き出し(URL の末尾に ?print-pdf) ----- */
+html.print-pdf,html.print-pdf body{height:auto;overflow:visible}
+html.print-pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print-pdf .reveal .slides .pdf-page>section.slide{display:block !important;left:0 !important;top:0 !important;width:var(--slide-w) !important;height:var(--slide-h) !important;padding:0 !important;overflow:hidden;background:var(--bg);color:var(--main)}
+html.print-pdf .reveal .slides .pdf-page>section.slide.dark,html.print-pdf .reveal .slides .pdf-page>section.slide.photo{background:var(--main);color:var(--bg)}
+html.print-pdf .btn,html.print-pdf input{display:none}
+
+/* ----- ダークモード(js/core.js が html に theme-dark を付け、--main と --bg を入れ替える) ----- */
+/* 切り替えボタン(右下。マウスを 2 秒止めると消える。PDF には出ない) */
+.theme-btn{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--panel-bg);color:var(--main);cursor:pointer;opacity:.5;transition:opacity .3s}
+.theme-btn:hover{opacity:1}
+html.hide-cursor .theme-btn{opacity:0;pointer-events:none}
+html.print-pdf .theme-btn{display:none}
+/* 写真スライドはダークモードでも元の配色のまま(写真の上の文字を明るく保つ) */
+html.theme-dark .reveal .slides>section.slide.photo{--main:var(--main0);--bg:var(--bg0)}

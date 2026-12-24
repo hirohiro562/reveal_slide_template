@@ -1,0 +1,286 @@
+﻿/* =====================================================================
+   demos.css: 動くデモの見た目(js/demo-*.js, js/view-*.js と対応)
+   デモを使わないテンプレートでは、このファイルと js の読み込みを消す。
+   ===================================================================== */
+
+/* ----- シミュレーター(js/demo-oscillator.js)。見た目は下の 3D ビューアと揃える ----- */
+.sim canvas{position:absolute;top:0;height:300px;border:1px solid var(--frame);border-radius:16px;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--main) 4%,var(--bg)),color-mix(in srgb,var(--main) 11%,var(--bg)));box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.sim .ctl{position:absolute;left:0;top:316px;width:var(--inner-w);height:168px;display:flex;flex-direction:column;gap:8px}
+.sim .ln{display:flex;align-items:center;gap:20px;font-size:var(--fs-note);height:44px}
+.sim .ln label{flex:0 0 230px;font-weight:var(--fw-strong);letter-spacing:.02em;white-space:nowrap}
+.sim .ln output{flex:0 0 70px;font-variant-numeric:tabular-nums;text-align:right;font-weight:var(--fw-strong)}
+.sim input[type=range]{flex:1;height:24px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.sim input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--main) 18%,transparent)}
+.sim input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--main) 18%,transparent)}
+.sim input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .12s}
+.sim input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.sim input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+.sim .btn{height:40px;padding:0 20px;white-space:nowrap;border:1px solid color-mix(in srgb,var(--main) 16%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--main);transition:background .15s,border-color .15s,transform .1s}
+.sim .btn:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.sim .btn:active{transform:scale(.97)}
+.sim .btn.pri{background:var(--main);border-color:var(--main);color:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sim .btn.pri:hover{background:var(--main);border-color:var(--main);filter:brightness(1.2)}
+
+/* ----- 3D ビューア(js/viewer3d.js, js/view-*.js)----- */
+.vw{position:absolute;left:var(--pad-x);top:138px;width:var(--inner-w);height:534px;border:1px solid var(--frame);border-radius:16px;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--main) 4%,var(--bg)),color-mix(in srgb,var(--main) 11%,var(--bg)));overflow:hidden;font-size:var(--fs-note);line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.vw canvas.gl{position:absolute;left:0;top:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.vw canvas.gz{position:absolute;left:12px;top:12px;width:150px;height:150px;cursor:pointer}
+/* 浮かぶパネル(半透明 + ぼかし) */
+.vw .panel,.vw .vbtn,.vw .hint{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+.vw .panel{position:absolute;right:16px;top:16px;width:380px;padding:14px 16px 16px;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid color-mix(in srgb,var(--main) 12%,transparent);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.10)}
+.vw .ln{display:flex;align-items:center;gap:14px;height:44px}
+.vw .ln label{flex:0 0 120px;font-weight:var(--fw-strong);white-space:nowrap}
+.vw .ln output{flex:0 0 56px;text-align:right;font-variant-numeric:tabular-nums;font-weight:var(--fw-strong)}
+/* スライダー: 細いトラック + 丸いつまみ */
+.vw input[type=range]{flex:1;min-width:0;height:24px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.vw input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--main) 18%,transparent)}
+.vw input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:color-mix(in srgb,var(--main) 18%,transparent)}
+.vw input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .12s}
+.vw input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.vw input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+/* ボタン: 軽いチップ。on は差し色の薄い塗り */
+.vw .tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.vw .btn{height:38px;padding:0 12px;white-space:nowrap;border:1px solid color-mix(in srgb,var(--main) 16%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--main);transition:background .15s,border-color .15s,transform .1s}
+.vw .btn:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.vw .btn:active{transform:scale(.97)}
+.vw .btn.on{background:color-mix(in srgb,var(--accent) 18%,var(--bg));border-color:var(--accent);color:var(--main);font-weight:var(--fw-strong)}
+/* セグメント型タブ(モデル切替) */
+.vw .seg{display:flex;gap:0;margin:0 0 6px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--main) 8%,transparent)}
+.vw .seg .btn{flex:1;height:36px;border:0;background:transparent}
+.vw .seg .btn:hover{background:color-mix(in srgb,var(--main) 6%,transparent)}
+.vw .seg .btn.on{background:var(--main);color:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.vw .lg{margin-top:12px;display:flex;align-items:center;gap:8px}
+.vw .lg i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--main) 30%,transparent)}
+/* 視点ボタン(左下)と操作ヒント(右下) */
+.vw .vbtn{position:absolute;left:16px;bottom:16px;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid color-mix(in srgb,var(--main) 12%,transparent);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.vw .vbtn .btn{height:34px;padding:0 16px;border:0;background:transparent}
+.vw .vbtn .btn:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.vw .hint{position:absolute;right:16px;bottom:16px;padding:8px 14px;border-radius:12px;text-align:right;font-size:calc(var(--fs-note) * .8);line-height:1.5;color:color-mix(in srgb,var(--main) 70%,transparent);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+/* 有限要素解析の結果パネル(js/view-fem.js) */
+.vw .panel.fem{width:430px}
+.vw .fem .cond{font-size:.68em;line-height:1.45;white-space:nowrap;color:color-mix(in srgb,var(--main) 72%,transparent);margin-bottom:8px}
+.vw .fem .res{font-size:.78em;border-top:1px solid var(--line)}
+.vw .fem .res div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line)}
+.vw .fem .res b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vw .fem .cbar{margin:12px 0 4px}
+.vw .fem .cbar .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--main) 12%,var(--bg)),var(--accent),var(--main))}
+.vw .fem .cbar .lab{display:flex;justify-content:space-between;margin-top:4px;font-size:.7em;font-variant-numeric:tabular-nums}
+
+/* ----- ニューモーフィズム(.vw に neu を足すと適用。例: <div class="vw neu">)-----
+   面と背景を同じ色(--neu)にし、左上の明るい影と右下の暗い影で「浮き」「へこみ」を表す */
+.vw.neu{--neu:color-mix(in srgb,var(--main) 7%,var(--bg));
+  --sd:color-mix(in srgb,var(--main) 24%,transparent);   /* 暗い影(右下) */
+  --sl:rgba(255,255,255,.95);                            /* 明るい影(左上) */
+  --up:6px 6px 14px var(--sd),-6px -6px 14px var(--sl);  /* 浮き */
+  --up-s:3px 3px 7px var(--sd),-3px -3px 7px var(--sl);  /* 浮き(小) */
+  --in:inset 3px 3px 7px var(--sd),inset -3px -3px 7px var(--sl);   /* へこみ */
+  background:var(--neu);border:0;border-radius:28px;box-shadow:8px 8px 22px var(--sd)}
+.vw.neu .panel,.vw.neu .vbtn,.vw.neu .hint{backdrop-filter:none;-webkit-backdrop-filter:none}
+.vw.neu .panel{background:var(--neu);border:0;border-radius:24px;box-shadow:var(--up);padding:12px 16px 14px}
+/* ボタン: ふだんは浮き、on と押下中はへこみ */
+.vw.neu .btn{border:0;background:var(--neu);box-shadow:var(--up-s);color:color-mix(in srgb,var(--main) 80%,transparent);transition:box-shadow .15s,color .15s}
+.vw.neu .btn:hover{background:var(--neu);color:var(--main)}
+.vw.neu .btn:active,.vw.neu .btn.on{box-shadow:var(--in);transform:none}
+.vw.neu .btn.on{background:var(--neu);color:var(--accent);font-weight:var(--fw-strong)}
+.vw.neu .tg{gap:10px;margin-top:10px}
+/* 視点ボタン: 浮いた台の中に平らなボタン。触れるとへこむ */
+.vw.neu .vbtn{background:var(--neu);border:0;padding:6px;gap:6px;box-shadow:var(--up)}
+.vw.neu .vbtn .btn{box-shadow:none;background:transparent}
+.vw.neu .vbtn .btn:hover,.vw.neu .vbtn .btn:active{box-shadow:var(--in)}
+.vw.neu .hint{background:transparent;box-shadow:none}
+/* 結果の表とカラーバー: へこんだ溝の中に置く */
+.vw.neu .fem .res{border:0;border-radius:16px;padding:3px 14px;box-shadow:var(--in)}
+.vw.neu .fem .res div{border-bottom:1px solid color-mix(in srgb,var(--main) 8%,transparent)}
+.vw.neu .fem .res div:last-child{border-bottom:0}
+.vw.neu .fem .cbar{margin-top:10px}
+.vw.neu .fem .cbar .bar{height:14px;border-radius:7px;box-shadow:inset 2px 2px 4px var(--sd),inset -2px -2px 4px var(--sl)}
+/* スライダー: へこんだ溝 + 浮いたつまみ(中心に差し色の点) */
+.vw.neu input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--neu);box-shadow:inset 2px 2px 4px var(--sd),inset -2px -2px 4px var(--sl)}
+.vw.neu input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--neu);box-shadow:inset 2px 2px 4px var(--sd),inset -2px -2px 4px var(--sl)}
+.vw.neu input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8px;border:0;background:radial-gradient(circle,var(--accent) 0 4px,var(--neu) 5px);box-shadow:3px 3px 6px var(--sd),-3px -3px 6px var(--sl)}
+.vw.neu input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;background:radial-gradient(circle,var(--accent) 0 4px,var(--neu) 5px);box-shadow:3px 3px 6px var(--sd),-3px -3px 6px var(--sl)}
+/* セグメント型タブ: へこんだ溝の中で、選択中だけ浮く */
+.vw.neu .seg{background:var(--neu);box-shadow:var(--in);padding:5px;gap:4px}
+.vw.neu .seg .btn{box-shadow:none;background:transparent}
+.vw.neu .seg .btn:hover{background:transparent;color:var(--main)}
+.vw.neu .seg .btn.on{background:var(--neu);color:var(--accent);box-shadow:var(--up-s)}
+/* 凡例の丸 */
+.vw.neu .lg i{border-color:var(--neu);box-shadow:var(--up-s)}
+
+/* ----- ビューアー(neu / glass / retro 共通)の文字: スライド本文とは別の、画面 UI 向けの小さめの階層 -----
+   --vw-fs 本文・ラベル / --vw-fs-num 数値 / --vw-fs-btn ボタン / --vw-fs-s 補足 / --vw-fs-xs 注記 */
+.vw:is(.neu,.glass,.retro){--vw-fs:20px;--vw-fs-num:21px;--vw-fs-btn:18px;--vw-fs-s:16px;--vw-fs-xs:14px;
+  --ink:var(--main);--ink-2:var(--main);--ink-3:color-mix(in srgb,var(--main) 85%,transparent);
+  font-size:var(--vw-fs);line-height:1.45;letter-spacing:.02em;color:var(--ink)}
+.vw:is(.neu,.glass,.retro) .panel{width:380px;padding:14px 16px 16px}
+.vw:is(.neu,.glass,.retro) .ln{height:40px;gap:12px}
+.vw:is(.neu,.glass,.retro) .ln label{flex:0 0 116px;font-weight:500;color:var(--ink-2)}
+.vw:is(.neu,.glass,.retro) .ln output{flex:0 0 58px;font-size:var(--vw-fs-num);font-weight:600;letter-spacing:0}
+.vw:is(.neu,.glass,.retro) .btn{height:38px;font-size:var(--vw-fs-btn);font-weight:500;letter-spacing:.04em}
+.vw:is(.neu,.glass,.retro) .btn.on{font-weight:600}
+.vw:is(.neu,.glass,.retro) .seg .btn{height:34px}
+.vw:is(.neu,.glass,.retro) .vbtn .btn{height:32px;padding:0 15px}
+.vw:is(.neu,.glass,.retro) .hint{font-size:var(--vw-fs-xs);line-height:1.65;color:var(--ink-3);letter-spacing:.04em}
+.vw:is(.neu,.glass,.retro) .lg{margin-top:14px;font-size:var(--vw-fs-s);color:var(--ink-2)}
+.vw:is(.neu,.glass,.retro) .lg i{width:12px;height:12px}
+/* FEM の結果パネル */
+.vw:is(.neu,.glass,.retro) .panel.fem{width:410px}
+.vw:is(.neu,.glass,.retro) .fem .cond{font-size:var(--vw-fs-xs);line-height:1.6;color:var(--ink-3);white-space:normal;margin:0 2px 10px}
+.vw:is(.neu,.glass,.retro) .fem .res{font-size:var(--vw-fs-s);padding:4px 14px}
+.vw:is(.neu,.glass,.retro) .fem .res div{align-items:baseline;padding:4px 0}
+.vw:is(.neu,.glass,.retro) .fem .res span{color:var(--ink-2)}
+.vw:is(.neu,.glass,.retro) .fem .res b{font-size:var(--vw-fs-btn);font-weight:600;letter-spacing:0}
+.vw:is(.neu,.glass,.retro) .fem .res small{margin-left:8px;font-size:var(--vw-fs-xs);font-weight:400;color:var(--ink-3)}
+.vw:is(.neu,.glass,.retro) .fem .cbar .lab{font-size:var(--vw-fs-xs);color:var(--ink-2);margin-top:6px}
+
+/* ----- グラスモーフィズム(.vw に glass を足すと適用。例: <div class="vw glass">)-----
+   色のにじんだ背景の上に、すりガラスのパネル(半透明 + ぼかし + 白い細枠)を重ねる */
+.vw.glass{--gl:rgba(255,255,255,.42);--gl-2:rgba(255,255,255,.22);--gl-line:rgba(255,255,255,.75);
+  --gl-shadow:0 8px 32px color-mix(in srgb,var(--main) 16%,transparent);
+  border:1px solid var(--gl-line);border-radius:26px;box-shadow:0 12px 36px color-mix(in srgb,var(--main) 12%,transparent);
+  background:
+    radial-gradient(38% 55% at 12% 18%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%),
+    radial-gradient(34% 60% at 88% 22%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%),
+    radial-gradient(40% 55% at 75% 95%,color-mix(in srgb,var(--main) 20%,transparent),transparent 70%),
+    radial-gradient(45% 50% at 30% 100%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+    color-mix(in srgb,var(--main) 4%,var(--bg))}
+.vw.glass .panel,.vw.glass .vbtn,.vw.glass .hint{backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.vw.glass .panel{background:linear-gradient(135deg,var(--gl),var(--gl-2));border:1px solid var(--gl-line);border-radius:20px;box-shadow:var(--gl-shadow),inset 0 1px 0 rgba(255,255,255,.9)}
+/* ボタン: 薄いガラス。on は差し色を透かす */
+.vw.glass .btn{background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.7);color:var(--main);box-shadow:0 2px 8px color-mix(in srgb,var(--main) 8%,transparent)}
+.vw.glass .btn:hover{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.95)}
+.vw.glass .btn.on{background:color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.3));border-color:color-mix(in srgb,var(--accent) 55%,#fff);color:var(--main)}
+.vw.glass .tg{gap:10px;margin-top:10px}
+/* 視点ボタンと操作ヒント */
+.vw.glass .vbtn{background:var(--gl);border:1px solid var(--gl-line);padding:5px;gap:4px;box-shadow:var(--gl-shadow)}
+.vw.glass .vbtn .btn{background:transparent;border-color:transparent;box-shadow:none}
+.vw.glass .vbtn .btn:hover{background:rgba(255,255,255,.6)}
+.vw.glass .hint{background:var(--gl-2);border:1px solid rgba(255,255,255,.55);border-radius:14px}
+/* スライダー: 半透明の溝 + 白いつまみ(差し色の縁) */
+.vw.glass input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--main) 12%,transparent)}
+.vw.glass input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.55)}
+.vw.glass input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8px;border:3px solid var(--accent);background:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--main) 25%,transparent)}
+.vw.glass input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--accent);background:#fff}
+/* セグメント型タブ */
+.vw.glass .seg{background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.6);padding:4px}
+.vw.glass .seg .btn{background:transparent;border-color:transparent;box-shadow:none}
+.vw.glass .seg .btn:hover{background:rgba(255,255,255,.35)}
+.vw.glass .seg .btn.on{background:rgba(255,255,255,.85);color:var(--main);box-shadow:0 2px 10px color-mix(in srgb,var(--main) 14%,transparent)}
+.vw.glass .lg i{border-color:#fff}
+/* FEM の結果表とカラーバー */
+.vw.glass .fem .res{border:1px solid rgba(255,255,255,.6);border-radius:14px;padding:3px 14px;background:rgba(255,255,255,.3)}
+.vw.glass .fem .res div{border-bottom:1px solid color-mix(in srgb,var(--main) 8%,transparent)}
+.vw.glass .fem .res div:last-child{border-bottom:0}
+.vw.glass .fem .cbar{margin-top:12px}
+.vw.glass .fem .cbar .bar{height:12px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+.vw.glass .hint{line-height:1.45;padding:6px 12px}
+.vw.glass .fem .cbar{margin-top:8px}
+.vw.glass .panel.fem{padding-bottom:12px}
+
+/* ----- レトロフューチャリズム(.vw に retro を足すと適用。例: <div class="vw retro">)-----
+   70〜80 年代の SF 風: 夜空 + 地平線のグリッド + 走査線、光る文字、計器盤のようなボタン。
+   枠の中だけ配色を反転する(--main = 明るい文字色、--bg = 暗い背景)。3D の色も JS がここから読む */
+.vw.retro{--main:#dff6ff;--accent:#ff9b3d;--bg:#0b0f2e;--neon:#ff4f9a;
+  --glow:0 0 6px color-mix(in srgb,var(--accent) 70%,transparent),0 0 14px color-mix(in srgb,var(--accent) 35%,transparent);
+  --glow-t:0 0 8px color-mix(in srgb,var(--main) 45%,transparent);
+  --ink-2:color-mix(in srgb,var(--main) 78%,transparent);--ink-3:color-mix(in srgb,var(--main) 50%,transparent);
+  font-family:Consolas,'Noto Sans JP',sans-serif;color:var(--main);
+  border:2px solid color-mix(in srgb,var(--accent) 75%,transparent);border-radius:18px;
+  box-shadow:0 0 0 5px #161a3c,0 0 0 6px color-mix(in srgb,var(--neon) 40%,transparent),0 0 36px color-mix(in srgb,var(--neon) 30%,transparent);
+  background:
+    radial-gradient(70% 38% at 50% 64%,color-mix(in srgb,var(--neon) 34%,transparent),transparent 70%),
+    linear-gradient(180deg,#060820 0%,#12113f 50%,#2a1452 63.5%,#0a0c28 64%,#080a20 100%)}
+/* 地平線から手前へ広がるグリッド */
+.vw.retro::before{content:"";position:absolute;left:-60%;right:-60%;top:64%;bottom:-40%;pointer-events:none;
+  background-image:linear-gradient(color-mix(in srgb,var(--neon) 55%,transparent) 2px,transparent 2px),
+                   linear-gradient(90deg,color-mix(in srgb,var(--neon) 55%,transparent) 2px,transparent 2px);
+  background-size:70px 46px;transform:perspective(260px) rotateX(62deg);transform-origin:top center;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
+/* ブラウン管の走査線と四隅の減光(いちばん上に重ねる。マウス操作は通す) */
+.vw.retro::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:inherit;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),
+             radial-gradient(120% 100% at 50% 50%,transparent 60%,rgba(0,0,0,.45) 100%)}
+/* パネル: 計器盤。上端に 70 年代風の 3 色の帯 */
+.vw.retro .panel,.vw.retro .vbtn{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.vw.retro .panel{background:rgba(9,12,38,.82);border:1px solid color-mix(in srgb,var(--main) 28%,transparent);border-radius:12px;overflow:hidden;
+  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 22%,transparent),inset 0 0 26px rgba(0,0,0,.55)}
+.vw.retro .panel::before{content:"";display:block;height:6px;margin:-14px -16px 12px;
+  background:linear-gradient(90deg,#ffd23f 0 33.3%,var(--accent) 33.3% 66.6%,var(--neon) 66.6%)}
+.vw.retro .ln label,.vw.retro .fem .res span{text-shadow:var(--glow-t)}
+.vw.retro .ln output,.vw.retro .fem .res b{color:var(--accent);text-shadow:var(--glow);font-family:Consolas,'Noto Sans JP',sans-serif}
+/* ボタン: 角ばった押しボタン。on は差し色で点灯 */
+.vw.retro .btn{border-radius:6px;background:linear-gradient(#1d2357,#10143c);border:1px solid color-mix(in srgb,var(--main) 26%,transparent);color:var(--ink-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 #04061a;transition:color .15s,box-shadow .15s,border-color .15s}
+.vw.retro .btn:hover{color:var(--main);border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:linear-gradient(#232a66,#141947)}
+.vw.retro .btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 #04061a}
+.vw.retro .btn.on{color:var(--accent);border-color:var(--accent);text-shadow:var(--glow);
+  background:linear-gradient(color-mix(in srgb,var(--accent) 22%,#10143c),#10143c);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 40%,transparent),inset 0 0 10px color-mix(in srgb,var(--accent) 25%,transparent),0 3px 0 #04061a}
+.vw.retro .tg{gap:10px;margin-top:10px}
+/* 視点ボタンと操作ヒント */
+.vw.retro .vbtn{background:rgba(9,12,38,.82);border:1px solid color-mix(in srgb,var(--main) 28%,transparent);border-radius:10px;padding:5px;gap:4px}
+.vw.retro .vbtn .btn{background:transparent;border-color:transparent;box-shadow:none}
+.vw.retro .vbtn .btn:hover{color:var(--accent);text-shadow:var(--glow)}
+.vw.retro .hint{background:transparent;color:var(--ink-3);line-height:1.45}
+/* スライダー: 光る細線 + 縦長のつまみ */
+.vw.retro input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 50%,transparent)}
+.vw.retro input[type=range]::-moz-range-track{height:3px;background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.vw.retro input[type=range]::-webkit-slider-thumb{width:14px;height:24px;margin-top:-10.5px;border-radius:3px;border:1px solid #fff3;background:linear-gradient(#ffd08f,var(--accent));box-shadow:var(--glow)}
+.vw.retro input[type=range]::-moz-range-thumb{width:12px;height:22px;border-radius:3px;border:0;background:var(--accent)}
+/* セグメント型タブ */
+.vw.retro .seg{background:rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--main) 22%,transparent);border-radius:8px;padding:4px}
+.vw.retro .seg .btn{background:transparent;border-color:transparent;box-shadow:none}
+.vw.retro .seg .btn.on{background:var(--accent);color:var(--bg);text-shadow:none;box-shadow:var(--glow)}
+.vw.retro .lg i{border-color:var(--bg)}
+/* FEM の結果表とカラーバー */
+.vw.retro .fem .cond{color:var(--ink-3)}
+.vw.retro .fem .res{border:1px dashed color-mix(in srgb,var(--main) 25%,transparent);border-radius:8px;padding:3px 14px;background:rgba(0,0,0,.3)}
+.vw.retro .fem .res div{border-bottom:1px dotted color-mix(in srgb,var(--main) 20%,transparent)}
+.vw.retro .fem .res div:last-child{border-bottom:0}
+.vw.retro .fem .res small{color:var(--ink-3);text-shadow:none}
+.vw.retro .fem .cbar{margin-top:8px}
+.vw.retro .fem .cbar .bar{border-radius:3px;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 40%,transparent)}
+.vw.retro .panel.fem{padding-bottom:12px}
+.vw.retro .fem .cond{font-family:var(--font);letter-spacing:.01em}
+.vw.retro .hint{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* グラスの文字色: 基準の --main より黒寄りにして、半透明の面の上でも読みやすくする */
+.vw.glass{--ink:color-mix(in srgb,var(--main) 70%,#000);--ink-2:var(--ink);--ink-3:color-mix(in srgb,var(--ink) 88%,transparent);color:var(--ink)}
+.vw.glass .btn,.vw.glass .btn.on,.vw.glass .seg .btn.on,.vw.glass .ln output,.vw.glass .fem .res b{color:var(--ink)}
+.vw.glass .fem .cond,.vw.glass .hint,.vw.glass .fem .cbar .lab,.vw.glass .lg{font-weight:500}
+.vw .tg.c3{grid-template-columns:repeat(3,1fr)}   /* ボタン 3 つを 1 行に */
+.vw.glass .fem .cond{letter-spacing:0;white-space:nowrap}
+
+/* ----- ダークモード(html.theme-dark。js/core.js が付ける)-----
+   グラスとニューモーフィズムは白を基調にしているので、暗い背景向けに白を弱める */
+html.theme-dark .vw.glass{--gl:rgba(255,255,255,.10);--gl-2:rgba(255,255,255,.04);--gl-line:rgba(255,255,255,.16);--ink:var(--main)}
+html.theme-dark .vw.glass .panel{box-shadow:var(--gl-shadow),inset 0 1px 0 rgba(255,255,255,.12)}
+html.theme-dark .vw.glass .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+html.theme-dark .vw.glass .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+html.theme-dark .vw.glass .btn.on{background:color-mix(in srgb,var(--accent) 28%,transparent);border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+html.theme-dark .vw.glass .vbtn .btn{background:transparent;border-color:transparent}
+html.theme-dark .vw.glass .vbtn .btn:hover{background:rgba(255,255,255,.14)}
+html.theme-dark .vw.glass .hint{border-color:rgba(255,255,255,.14)}
+html.theme-dark .vw.glass input[type=range]::-webkit-slider-runnable-track{background:rgba(255,255,255,.16)}
+html.theme-dark .vw.glass input[type=range]::-moz-range-track{background:rgba(255,255,255,.16)}
+html.theme-dark .vw.glass .seg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+html.theme-dark .vw.glass .seg .btn{background:transparent;border-color:transparent}
+html.theme-dark .vw.glass .seg .btn:hover{background:rgba(255,255,255,.08)}
+html.theme-dark .vw.glass .seg .btn.on{background:rgba(255,255,255,.18)}
+html.theme-dark .vw.glass .lg i{border-color:var(--bg)}
+html.theme-dark .vw.glass .fem .res{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+html.theme-dark .vw.glass .fem .cbar .bar{box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+html.theme-dark .vw.neu{--sl:rgba(255,255,255,.07)}
+
+/* ----- 自然対流(js/demo-flow.js)。枠とパネルは .vw と .fem を共用 ----- */
+.vw canvas.fl{position:absolute;left:0;top:0;width:100%;height:100%}
+.vw .fem.flow .ln{margin-bottom:6px}
+.vw .fem.flow .cbar .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--main) 55%,var(--bg)),var(--bg),var(--accent))}
+.vw .fem.flow sup{font-size:.68em;line-height:0;vertical-align:.55em}   /* reset.css が上付きを消すため */
+
+/* ----- カルマン渦(js/demo-karman.js)。上に流れ、下に横長のパネル ----- */
+.vw canvas.kv{position:absolute;left:24px;top:20px;width:1120px;height:373px;border-radius:10px}
+.vw:is(.neu,.glass,.retro) .panel.vk{left:24px;right:24px;top:auto;bottom:16px;width:auto;height:108px;padding:10px 20px;display:grid;grid-template-columns:1fr auto auto auto;column-gap:32px;align-items:center}
+.vw .vk .num{display:flex;align-items:baseline;gap:12px;font-size:var(--vw-fs-btn)}
+.vw .vk .num b{min-width:52px;text-align:right;font-size:var(--vw-fs-num);font-weight:600;font-variant-numeric:tabular-nums}
+.vw:is(.neu,.glass,.retro) .vk .ln label{flex:0 0 auto}
+.vw .vk .bt{display:flex;gap:10px}
+.vw:is(.neu,.glass,.retro) .vk .lg{grid-column:1/-1;margin:0}

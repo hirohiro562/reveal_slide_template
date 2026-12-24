@@ -1,0 +1,85 @@
+﻿/* =====================================================================
+   theme.css: 見た目の設定(配色・フォント・文字・寸法)
+   新しいテンプレートを作るときは、まずこのファイルを書き換える。
+   ほかの CSS と JS は、ここにある変数だけを参照している。
+   ===================================================================== */
+:root{
+  /* ----- 配色 -----------------------------------------------------------
+     役割は 3 つ: --main 濃色(文字・表紙・枠) / --accent 差し色(短い線・マーカー) / --bg 背景
+     使う案の行だけをコメントから外す(VS Code なら行を選んで Ctrl+/)。
+     見本は palettes.html で確認できる。 */
+
+  /* 0. 紺 × 黄 × 白(最初の配色) */
+  /* --main:#05164d; --accent:#ffad00; --bg:#ffffff; */
+  /* 1. 紺青 × 山吹 × 生成 */
+  /* --main:#192f60; --accent:#f8b500; --bg:#fbfaf5; */
+  /* 2. 墨 × 朱 × 白練 */
+  /* --main:#2b2b2b; --accent:#eb6101; --bg:#f3f3f2; */
+  /* 3. 深緑 × 芥子 × 練色 */
+  /* --main:#00483a; --accent:#d0af4c; --bg:#f5f1e6; */
+  /* 4. 鉄色 × 柑子 × 乳白 */
+  /* --main:#005243; --accent:#f6ad49; --bg:#f6f6f3; */
+  /* 5. 海老茶 × 若竹 × 象牙 */
+  /* --main:#6c2735; --accent:#68be8d; --bg:#f8f4e6; */
+  /* 6. 鉄紺 × 珊瑚 × 白 */
+  /* --main:#17184b; --accent:#f5b1aa; --bg:#ffffff; */
+  /* 7. 紫紺 × 若草 × 白 */
+  /* --main:#3c1e4a; --accent:#c3d825; --bg:#ffffff; */
+  /* 8. 消炭 × 浅葱 × 白 */
+  /* --main:#363a40; --accent:#00a3af; --bg:#ffffff; */
+  /* 9. 焦茶 × 萌黄 × 生成 */
+  /* --main:#5a3c30; --accent:#aacf53; --bg:#fbfaf5; */
+  /* 10. 青褐 × 鴇色 × 白 */
+  /* --main:#2f3848; --accent:#f4b3c2; --bg:#fafafa; */
+
+  /* ----- 洗練・上品な案(彩度を抑えたくすみ色の差し色) ----- */
+  /* 11. 藍鉄 × 金茶 × 生成(紺とシャンパンゴールド) */
+  /* --main:#2b3445; --accent:#c8a86b; --bg:#faf8f3; */
+  /* 12. 滅紫 × 香色 × 白磁(落ち着いた紫と淡い黄土) */
+  /* --main:#4a3548; --accent:#d4b483; --bg:#f8f6f2; */
+  /* 13. 暗緑 × 灰桜 × 胡粉(深緑とくすんだ桜色) */
+  /* --main:#2e463a; --accent:#dca7a0; --bg:#f8f6f1; */
+  /* 14. 鈍色 × 水浅葱 × 白練(グレーとくすんだ青緑) */
+  /* --main:#34373c; --accent:#86b0ae; --bg:#f4f4f2; */
+  /* 15. 黒橡 × 砂色 × 灰白(温かみのあるモノトーン) */
+  /* --main:#2f2a27; --accent:#c9b79a; --bg:#f6f4f0; */
+  /* 16. 留紺 × 薄柿 × 白(深い紺と淡いアプリコット) */
+  /* --main:#1c2f55; --accent:#e9b98f; --bg:#fdfcfa; */
+  /* 17. 臙脂 × 枯色 × 象牙(ワインレッドとくすんだ金) */
+  /* --main:#6a2c35; --accent:#c6b07c; --bg:#f8f4ec; */
+  /* 18. 藍鼠 × 薄藤 × 白(青灰とラベンダー) */
+  /* --main:#3d4a5a; --accent:#b7a7cc; --bg:#fbfbfc; */
+  /* 19. 海松 × 洗朱 × 練色(オリーブとテラコッタ) */
+  /* --main:#474b33; --accent:#d18b6c; --bg:#f6f3ea; */
+  /* 20. 漆黒 × 古金 × 白磁(黒と古い金。格調高い印象) */
+  --main:#1e1e20; --accent:#b89a5a; --bg:#fafaf8;
+
+  /* 上の 3 色から作る薄い色(直接の色指定はしない。濃さだけここで調整) */
+  --line:       color-mix(in srgb,var(--main) 16%,transparent);   /* 区切り線 */
+  --line-strong:color-mix(in srgb,var(--main) 25%,transparent);   /* 枠の下線など */
+  --frame:      color-mix(in srgb,var(--main) 20%,transparent);   /* canvas・パネルの枠 */
+  --tint:       color-mix(in srgb,var(--main) 3.5%,transparent);  /* 枠の薄い塗り */
+  --code-bg:    color-mix(in srgb,var(--main) 7%,transparent);    /* code の背景 */
+  --accent-tint:color-mix(in srgb,var(--accent) 14%,transparent); /* 強調側の枠の塗り */
+  --marker:     color-mix(in srgb,var(--accent) 60%,transparent); /* .hl のマーカー */
+  --panel-bg:   color-mix(in srgb,var(--bg) 92%,transparent);     /* 図の上に重ねるパネル */
+
+  /* ----- フォント --------------------------------------------------------
+     Noto Sans JP は fonts/ に同梱(可変フォント。font-weight は 100〜900 の任意の値) */
+  --font:'Noto Sans JP','Hiragino Sans','Meiryo',sans-serif;
+  --font-code:Consolas,'Courier New',monospace;
+
+  /* ----- 文字の役割(表紙以外の全体に反映) ------------------------------ */
+  --fs-title:50px;  --fw-title:700;   /* h1.t */
+  --fs-body:34px;   --fw-body:400;    /* .content の本文 */
+  --fs-note:24px;                     /* .note、ページ番号、キャプション */
+  --fw-strong:700;                    /* b / strong、表の項目名 */
+
+  /* ----- 寸法(キャンバスは 1280×720 固定。js/core.js の Reveal 設定と合わせる) */
+  --slide-w:1280px; --slide-h:720px;
+  --pad-x:56px;                                    /* 左右の余白 */
+  --inner-w:calc(var(--slide-w) - 2*var(--pad-x)); /* 本文の幅(1168px) */
+  --title-top:36px;                                /* タイトルの上端 */
+  --content-top:168px; --content-h:504px;          /* 本文領域 */
+  --rule-w:48px;                                   /* 差し色の短い線の長さ */
+}

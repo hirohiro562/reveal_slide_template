@@ -1,0 +1,47 @@
+/* =====================================================================
+   parts.css: スライドの中で使う部品
+   使わない部品は消してよい(HTML 側のクラスと対応)。
+   ===================================================================== */
+
+/* ----- 強調語(文中の黄色マーカー) <span class="hl">…</span> ----- */
+.hl{color:var(--main);background:linear-gradient(transparent 74%,var(--marker) 74%)}
+
+/* ----- コード <code>…</code> ----- */
+code,.code{font-family:var(--font-code);font-size:.78em;background:var(--code-bg);padding:2px 10px;border-radius:4px}
+
+/* ----- 項目と内容の行リスト <div class="facts"><div class="row"><span class="k">…</span><span class="v">…</span></div></div> ----- */
+.facts{display:flex;flex-direction:column;padding-top:8px}
+.facts .row{position:relative;display:flex;align-items:center;min-height:96px;border-top:1px solid var(--line)}
+.facts .row:last-child{border-bottom:1px solid var(--line)}
+.facts .row:first-child::before{content:"";position:absolute;left:0;top:-1px;width:var(--rule-w);height:3px;background:var(--accent)}
+.facts .k{flex:0 0 250px;font-weight:var(--fw-strong)}
+.facts .v{line-height:1.4}
+
+/* ----- 数式などの強調枠 <div class="eqbox">…</div> ----- */
+.eqbox{position:relative;padding:20px 28px;border-top:2px solid var(--main);border-bottom:1px solid var(--line-strong);background:var(--tint)}
+.eqbox::before{content:"";position:absolute;left:0;top:-2px;width:var(--rule-w);height:2px;background:var(--accent)}
+
+/* ----- 比較(2 列。強調したい列に ac) ----- */
+.cmp{display:flex;gap:48px}
+.cmp .col{flex:1;border-top:2px solid var(--main);background:var(--tint);padding:0 0 20px;position:relative}
+.cmp .col::before{content:"";position:absolute;left:0;top:-2px;width:var(--rule-w);height:2px;background:var(--accent)}
+.cmp .col.ac{background:var(--accent-tint)}
+.cmp h2{font-size:var(--fs-body);font-weight:var(--fw-strong);padding:16px 28px 10px}
+.cmp ul{list-style:none;padding:0 28px;font-size:var(--fs-body);line-height:1.5}
+.cmp li{position:relative;padding-left:26px;margin-top:12px}
+.cmp li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:3px;background:var(--accent)}
+.cmpfoot{position:absolute;left:0;top:340px;width:var(--inner-w);text-align:center;font-size:var(--fs-note)}
+
+/* ----- ボタン(デモで使う) ----- */
+.btn{font:inherit;font-size:var(--fs-note);line-height:1;height:44px;padding:0 24px;border:2px solid var(--main);border-radius:8px;background:var(--bg);color:var(--main);cursor:pointer}
+.btn:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--bg))}
+.btn.pri,.btn.on{background:var(--main);color:var(--bg)}
+.btn.pri:hover{background:var(--main);border-color:var(--accent)}
+
+/* ----- 配色・フォントの見本(3 枚目。テンプレートの説明用なので、使わなければ消してよい) ----- */
+.sw{position:absolute;top:0;width:350px;height:200px;border-radius:12px;padding:20px 24px;display:flex;flex-direction:column;justify-content:flex-end;font-size:var(--fs-note);line-height:1.4}
+.sw b{font-size:var(--fs-body);display:block}
+.wt{display:flex;align-items:center;gap:32px;height:80px;border-top:1px solid var(--line);white-space:nowrap;line-height:1}
+.wt:last-child{border-bottom:1px solid var(--line)}
+.wt>span{font-size:var(--fs-body)}
+.wt>span:first-child{flex:0 0 250px}
